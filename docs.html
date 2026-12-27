@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>loot</title><meta name="description" content="LOOT(7): how a heist works, how to check one, and the honest limits."><meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.png?v=1" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png?v=1">
+<meta property="og:title" content="loot · docs"><meta property="og:description" content="LOOT(7): how a heist works, how to check one, and the honest limits."><meta property="og:image" content="/og.jpg"><meta name="twitter:card" content="summary_large_image">
+<script>try{if(location.pathname==="/"&&!sessionStorage.getItem("loot:intro")&&!location.hash&&!new URLSearchParams(location.search).has("nointro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("i")}catch(e){}</script>
+<link rel="preload" href="/assets/fonts/cd.ttf" as="font" type="font/ttf" crossorigin><link rel="stylesheet" href="/assets/css/loot.css?v=1"><script src="/assets/js/config.js?v=1"></script></head><body>
+<header class="top"><a class="wm" href="/"><canvas id="wmc" aria-hidden="true"></canvas>loot</a>
+<nav class="links"><a href="/#thief">Thief</a><a href="/#heist">Heist</a><a href="/#odds">Odds</a><a href="/#roll">Roll</a><a href="/#tonight">Tonight</a><a href="/#rules">Rules</a><a href="/docs">Docs</a></nav>
+<span class="pill"><i class="dot" id="nd"></i>heist in <b id="nh">—</b></span><div class="prog"></div></header>
+<main><section class="sec" style="padding-top:130px"><div class="wrap" style="max-width:860px">
+  <div class="eyb rv"><b>LOOT(7)</b> the manual</div><h2 class="rv" style="margin-bottom:40px">How It Works.</h2>
+  <div class="card doc rv">
+<h3>NAME</h3><p>loot · every pump.fun coin gets its own thief. Creator fees fill its bag. Every night one thief takes the vault.</p>
+<h3>THE THIEF</h3><p>Drawn from sha256(mint): metal from byte 0, eyes from byte 1, pattern from bytes 2–3, mask width from byte 4, bolts from byte 5.</p>
+<h3>A NIGHT</h3><pre>21:00 UTC   after the roll, every bag starts empty
+24 hours    creator fees land in each coin's thief wallet
+21:00:00    doors lock, every bag is counted
+21:00 + 3s  the first drand quicknet round after 21:00 is signed
+            seed   = sha256(randomness + "|" + bags)
+            bags   = "mint:lamports" for every bag > 0, sorted by mint, joined by ","
+            ticket = seed mod total
+            winner = the bag the ticket lands in, walking the sorted list
+after       the vault buys back the winning coin, 2% buys $LOOT</pre>
+<h3>THE DICE</h3><p>drand quicknet, run by the League of Entropy. A new round every 3 seconds since 2023-08-23 15:09:27 UTC. Nobody knows a round's randomness before it is signed.</p>
+<h3>CHECKING A NIGHT</h3><p>Take the night's round and its list of bags, and run the roll on the home page or in your own code. You get the same winner.</p>
+<h3>HONEST LIMITS</h3><p>The loot keeper is a server that signs the nightly transfer and the buyback, so it is trusted to move funds as the roll says. Every move is public, and a move that doesn't match the roll is visible. A coin's launcher stays its fee admin and can change its split. Losing coins lose that day's bag. Not financial advice.</p>
+<h3>API</h3><pre>GET /api/loot?a=config    launch, keeper, board
+GET /api/loot?a=board     tonight's crews and bags
+GET /api/loot?a=sol       SOL price
+GET /api/loot?a=slot      solana slot</pre>
+  </div></div></section></main>
+<footer class="foot"><div class="wrap"><span>loot · every coin gets its own thief</span><span>dice by drand quicknet · <span id="utc">--:--:--</span> UTC</span><span class="sp"><a href="/#roll">verify a night</a><a href="/docs">docs</a></span></div></footer>
+<button class="tbtn" id="tbtn">&gt;_ press /</button><div class="term" id="term"><div class="wt"><span>loot@vault:~</span><span class="rr">esc to close</span></div><pre id="tout"></pre><form id="tf"><span>›</span><input id="tin" autocomplete="off" spellcheck="false" placeholder="type help"></form></div><div class="toast" id="toast"></div>
+<script type="module" src="/assets/js/page.js?v=1"></script>
+</body></html>
