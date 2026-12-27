@@ -1,0 +1,95 @@
+<!--loot · every coin gets its own thief|Every pump.fun coin gets a thief. Its creator fees fill the thief's bag. Every night at 21:00 UTC one crew cracks the vault, picked by drand, and the loot buys back its coin.-->
+<body>
+<div id="intro" hidden><canvas id="ic"></canvas><div class="il"><span>Every coin gets</span><span>its own <em>thief.</em></span></div><button class="btn sm skip" id="skip">skip</button></div>
+<!--NAV-->
+<main>
+<section class="hero" id="top"><div class="l">
+  <div class="eyb rv"><b>$LOOT</b> pump.fun · solana</div>
+  <h1 class="rv">Every Coin Gets<br>Its Own <em>Thief.</em></h1>
+  <p class="lede rv">Creator fees fill its bag. Every night at <b>21:00 UTC</b> the crews hit one vault, drand rolls the dice, and the winning loot buys back its coin.</p>
+  <div class="cta rv"><a class="btn p" href="#thief">Meet your thief</a><a class="btn" href="#heist">How a heist works</a></div>
+  <div class="cells rv"><div><div class="k">next heist</div><div class="val" id="c1">—</div><div class="sub">21:00 UTC</div></div><div><div class="k">tonight's dice</div><div class="val" id="c2">—</div><div class="sub">drand round</div></div><div><div class="k">drand now</div><div class="val" id="c3">—</div><div class="sub">every 3 s</div></div><div><div class="k">sol</div><div class="val" id="c4">—</div><div class="sub">jupiter</div></div></div>
+</div><canvas class="big" id="hero" aria-label="the loot thief"></canvas></section>
+
+<div class="band" aria-hidden="true"><div><span>every coin gets its own thief</span><i></i><span>21:00 utc</span><i></i><span>one vault</span><i></i><span>drand rolls the dice</span><i></i><span>every coin gets its own thief</span><i></i><span>21:00 utc</span><i></i><span>one vault</span><i></i><span>drand rolls the dice</span><i></i><span>every coin gets its own thief</span><i></i><span>21:00 utc</span><i></i><span>one vault</span><i></i><span>drand rolls the dice</span><i></i><span>every coin gets its own thief</span><i></i><span>21:00 utc</span><i></i><span>one vault</span><i></i><span>drand rolls the dice</span><i></i></div></div>
+<section class="sec" id="thief"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>01</b> your thief</div><h2 class="rv">One Coin,<br><em>One Thief.</em></h2></div><p class="rv">Every thief is drawn from sha256 of its coin's mint. Same coin, same thief, forever. Paste any mint.</p></div>
+  <div class="two">
+    <div class="card rv"><canvas class="mid" id="tc"></canvas></div>
+    <div class="card rv"><div class="k">coin mint</div><input class="inp" id="mint" spellcheck="false" placeholder="paste a pump.fun mint" style="margin-top:10px">
+      <div class="row"><button class="btn sm p" id="mgo">Draw it</button><button class="btn sm" id="mrand">a random address</button></div>
+      <div style="margin-top:18px"><div class="kv"><span>metal</span><b id="t1">—</b></div><div class="kv"><span>eyes</span><b id="t2">—</b></div><div class="kv"><span>pattern</span><b id="t3">—</b></div><div class="kv"><span>bolts</span><b id="t4">—</b></div><div class="kv"><span>bag</span><b id="t5">opens at launch</b></div></div>
+      <div class="hex" id="th" style="margin-top:14px">sha256 · —</div></div>
+  </div>
+  <div class="crew rv"><div class="k">twelve coins, twelve thieves · drawn from random addresses · tap one</div><canvas id="lineup"></canvas></div>
+</div></section>
+
+<section class="sec" id="heist"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>02</b> the heist</div><h2 class="rv">Four Moves,<br><em>Every Night.</em></h2></div><p class="rv">No team picks the winner. The bags are public, the dice are public, the math is on this page.</p></div>
+  <div class="story"><div class="pin"><canvas id="sc"></canvas><div class="cap" id="scap"><b>01</b> · fill the bag</div></div>
+    <div class="steps">
+      <div class="st" data-k="0"><span class="n">01 · fill</span><h3>Fees fill the bag.</h3><p>The coin's creator fees are split to its thief. Every trade on the coin, all day, drops SOL into the bag.</p><div class="kv"><span>from</span><b>pump.fun fee sharing</b></div><div class="kv"><span>to</span><b>the thief's wallet</b></div></div>
+      <div class="st" data-k="1"><span class="n">02 · lock</span><h3>21:00 UTC, the doors lock.</h3><p>Every bag is counted. Each crew's chance is its bag over all bags. A bigger day is a better shot, never a sure one.</p><div class="kv"><span>snapshot</span><b>21:00:00 UTC</b></div><div class="kv"><span>odds</span><b>bag ÷ all bags</b></div></div>
+      <div class="st" data-k="2"><span class="n">03 · roll</span><h3>drand rolls the dice.</h3><p>The first drand round signed after 21:00 is the seed. Nobody knows it in advance, not even us.</p><div class="kv"><span>seed</span><b>sha256(randomness | bags)</b></div><div class="kv"><span>pick</span><b>seed mod total</b></div></div>
+      <div class="st" data-k="3"><span class="n">04 · loot</span><h3>The loot buys back.</h3><p>The winning crew takes every bag in the vault and spends it on its own coin. Tomorrow the bags start empty.</p><div class="kv"><span>winner gets</span><b>the whole vault</b></div><div class="kv"><span>spent on</span><b>a buyback of its coin</b></div></div>
+    </div></div>
+</div></section>
+
+<section class="sec" id="odds"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>03</b> the odds</div><h2 class="rv">Your Bag,<br><em>Your Chance.</em></h2></div><p class="rv">Move the bags. This is the exact rule the roll uses.</p></div>
+  <div class="two">
+    <div class="card rv"><div class="k">your coin's bag today</div><div class="row"><input class="rng" id="o1" type="range" min="0" max="1000" value="300"></div><div class="val" id="o1v">—</div>
+      <div class="k" style="margin-top:22px">every other bag today</div><div class="row"><input class="rng" id="o2" type="range" min="0" max="1000" value="600"></div><div class="val" id="o2v">—</div></div>
+    <div class="card rv"><div class="big"><small>chance tonight</small><span id="oc">—</span></div><div class="bar"><i id="ob"></i></div>
+      <div class="kv"><span>vault if you win</span><b id="ov">—</b></div><div class="kv"><span>about once every</span><b id="oe">—</b></div><div class="formula">chance = your bag ÷ (your bag + every other bag)</div></div>
+  </div>
+</div></section>
+
+<section class="sec" id="roll"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>04</b> the roll</div><h2 class="rv">Check Any<br><em>Night Yourself.</em></h2></div><p class="rv">Pick a drand round, list the bags, roll. The same code picks every winner.</p></div>
+  <div class="two">
+    <div class="card rv"><div class="k">drand round</div><input class="inp" id="rr" inputmode="numeric" style="margin-top:10px">
+      <div class="k" style="margin-top:18px">bags, one per line · mint and SOL</div><textarea class="inp" id="rl" spellcheck="false" style="margin-top:10px" placeholder="mintA 3.2&#10;mintB 1.1&#10;mintC 0.4"></textarea>
+      <div class="row"><button class="btn sm p" id="rgo">Roll it</button><span class="mono" style="font-size:12px;color:var(--dim)" id="rn">—</span></div></div>
+    <div class="card rv"><div class="kv"><span>randomness</span><b id="r1">—</b></div><div class="kv"><span>seed</span><b id="r2">—</b></div><div class="kv"><span>ticket</span><b id="r3">—</b></div><div class="kv"><span>winner</span><b id="r4">—</b></div><div class="list" id="rlist"></div></div>
+  </div>
+  <div class="strip rv"><div class="k">the last rounds drand signed · tap one to roll it</div><div id="bs"></div></div>
+</div></section>
+
+<section class="sec" id="tonight"><div class="wrap">
+  <div class="eyb rv" style="justify-content:center"><b>05</b> tonight</div>
+  <div class="count rv" id="tc2"></div>
+  <div class="tsub rv">the doors lock at 21:00 UTC · dice: drand round <b id="tr">—</b></div>
+  <div class="board rv" id="board"><div class="empty">reading the crews…</div></div>
+</div></section>
+
+<div class="band" aria-hidden="true"><div><span>every coin gets its own thief</span><i></i><span>21:00 utc</span><i></i><span>one vault</span><i></i><span>drand rolls the dice</span><i></i><span>every coin gets its own thief</span><i></i><span>21:00 utc</span><i></i><span>one vault</span><i></i><span>drand rolls the dice</span><i></i><span>every coin gets its own thief</span><i></i><span>21:00 utc</span><i></i><span>one vault</span><i></i><span>drand rolls the dice</span><i></i><span>every coin gets its own thief</span><i></i><span>21:00 utc</span><i></i><span>one vault</span><i></i><span>drand rolls the dice</span><i></i></div></div>
+<section class="sec" id="rules"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>06</b> the rules</div><h2 class="rv">Six Rules.<br><em>No Exceptions.</em></h2></div><p class="rv">Written into the code. The same for every coin, ours included.</p></div>
+  <div class="rules rv">
+    <div><span>01</span><b>One thief</b><p>Each coin gets one thief, drawn from its mint. It can't be changed or traded.</p></div>
+    <div><span>02</span><b>Fees in</b><p>A coin joins by splitting its creator fees to its thief. Any share from 10% to 100%.</p></div>
+    <div><span>03</span><b>One night</b><p>Bags are counted at 21:00:00 UTC. Fees after that go into tomorrow's bag.</p></div>
+    <div><span>04</span><b>Fair dice</b><p>The seed is the first drand quicknet round after 21:00, mixed with the sorted list of bags.</p></div>
+    <div><span>05</span><b>Winner takes all</b><p>The whole vault buys back the winning coin. 2% buys $LOOT.</p></div>
+    <div><span>06</span><b>Public</b><p>Every bag, roll and buyback is listed with its transaction.</p></div>
+  </div>
+</div></section>
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="head"><div><div class="eyb rv"><b>07</b> questions</div><h2 class="rv">The Obvious<br><em>Questions.</em></h2></div><p class="rv">Short answers. The <a href="/docs" class="g">docs</a> have the rest.</p></div>
+  <div class="faq rv">
+    <details><summary>Can the team pick the winner?</summary><p>No. The winner comes from a drand round that doesn't exist until after the doors lock, mixed with the public list of bags.</p></details>
+    <details><summary>What if my coin loses?</summary><p>Its bag goes to the winner that night. Tomorrow it fills again from the coin's trades.</p></details>
+    <details><summary>Does a bigger bag always win?</summary><p>No. It wins more often. Odds are bag over all bags, every night.</p></details>
+    <details><summary>Who holds the thieves' wallets?</summary><p>The loot keeper signs the nightly transfer and the buyback. Every move is public. That is the one thing you trust.</p></details>
+    <details><summary>When does it start?</summary><p>At launch. Until then, thieves can be drawn and nights checked here, and the crews board stays empty.</p></details>
+    <details><summary>Is this financial advice?</summary><p>No. It's a nightly draw between coins. Odds are shown, nothing is promised.</p></details>
+  </div>
+</div></section>
+
+<section class="end"><canvas id="ec"></canvas><h2 class="rv">Every Night,<br><em>One Vault.</em></h2><div class="cta rv"><a class="btn p" href="#thief">Meet your thief</a><a class="btn" href="#top">Back to the top</a></div></section>
+</main>
+<!--FOOT-->
+<script type="module" src="/assets/js/home.js?v=V"></script>
+</body></html>
